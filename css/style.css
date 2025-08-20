@@ -1,0 +1,230 @@
+:root {
+  --main-color: #ff2c1f;
+  --text-color: #020307;
+  --bg-color: #fff;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--text-color);
+  color: var(--bg-color);
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+html::-webkit-scrollbar {
+  width: 0.5rem;
+  background-color: var(--text-color);
+}
+html::-webkit-scrollbar-thumb {
+  background-color: var(--main-color);
+  border-radius: 5rem;
+}
+
+/* Navbar Custom */
+header {
+  transition: 0.5s;
+}
+header.shadow {
+  background-color: var(--bg-color);
+  box-shadow: 0 0 4px rgba(14, 55, 54, 0.15);
+}
+header.shadow .navbar-nav .nav-link,
+header.shadow .logo {
+  color: var(--text-color) !important;
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.logo i {
+  font-size: 24px;
+  color: var(--main-color);
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--bg-color);
+  position: relative;
+}
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  background-color: var(--main-color);
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -4px;
+  transition: 0.4s;
+}
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .home-active::after {
+  width: 100%;
+}
+
+.navbar .btn {
+  background-color: var(--main-color);
+  color: var(--bg-color);
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.5rem;
+}
+.navbar .btn:hover {
+  background: #fa1216;
+}
+
+/* Hero Section */
+.home {
+  min-height: 100vh;
+  background: url(../img/home3.jpg) center/cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+.home .home-text {
+  padding-left: 80px;
+}
+.home-text span {
+  font-weight: 500;
+  color: #000;
+  text-transform: uppercase;
+}
+.home-text h2 {
+  color: var(--bg-color);
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.home-text .btn {
+  background-color: var(--main-color);
+  color: var(--bg-color);
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.5rem;
+}
+
+/* Section Headings */
+.heading {
+  font-weight: 500;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--main-color);
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Movie & Coming Soon Boxes */
+.box .box-img {
+  width: 100%;
+  height: 270px;
+}
+.box-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.box-img img:hover {
+  transform: translateY(-10px);
+}
+.box h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--main-color);
+}
+.box span {
+  font-size: 13px;
+}
+
+/* Newsletter */
+.news {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 2rem;
+}
+.news form {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--bg-color);
+  border-radius: 0.5rem;
+}
+.news form input[type="email"] {
+  border: 0;
+  outline: 0;
+  width: 300px;
+}
+.news input::placeholder {
+  color: var(--text-color);
+  font-size: 0.8rem;
+}
+.news .btn {
+  border: 0;
+  cursor: pointer;
+  background-color: var(--main-color);
+  color: var(--bg-color);
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.news .btn:hover {
+  background: #fa1216;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: auto;
+}
+.social-icons {
+  display: flex;
+  column-gap: 0.5rem;
+}
+.social-icons a {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 2rem;
+  text-align: center;
+  line-height: 55px;
+  background-color: var(--bg-color);
+  color: var(--main-color);
+  border: 4px solid rgba(2, 3, 7, 0.4);
+  transition: 0.2s;
+}
+.social-icons a:hover {
+  background-color: var(--main-color);
+  color: var(--bg-color);
+}
+
+/* Copyright */
+.copy {
+  text-align: center;
+  color: var(--bg-color);
+  font-size: 1.1rem;
+}
+.copy span {
+  color: var(--main-color);
+  cursor: pointer;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 472px) {
+  .footer {
+    flex-direction: column;
+    row-gap: 1rem;
+  }
+  .news form .email {
+    display: none;
+  }
+}
